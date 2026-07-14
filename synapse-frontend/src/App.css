@@ -1,49 +1,401 @@
-.container {
+/* Override the template's fixed-width column so the app can center fully */
+#root {
+  width: 100%;
+  max-width: 100%;
+  border-inline: none;
+  text-align: left;
+}
+
+.app {
+  position: relative;
+  min-height: 100svh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
-  padding: 20px;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-h1 { font-size: 3rem; margin-bottom: 2rem; color: #646cff; }
-.subtitle { color: #888; margin-bottom: 2rem; }
+/* Ambient accent glow behind the card */
+.glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 680px;
+  max-width: 120vw;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--accent-bg) 0%, transparent 62%);
+  pointer-events: none;
+  filter: blur(8px);
+  opacity: var(--glow-opacity);
+  transition: opacity 0.3s ease;
+}
 
-.input-group {
+/* ---- Card ---- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 40px;
+  background: var(--bg);
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  transition: background 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (max-width: 560px) {
+  .card { padding: 28px 22px; }
+}
+
+/* ---- Card header: brand + theme switcher ---- */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---- Brand ---- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--brand-ls);
+  text-transform: var(--brand-tt);
+  color: var(--text-h);
+  padding: 6px 12px 6px 8px;
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--code-bg);
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+/* ---- Theme switcher ---- */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--code-bg);
+}
+
+.theme-bubble {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.theme-bubble:hover { transform: scale(1.15); }
+
+.theme-bubble[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.theme-bubble.light { background: #ffffff; }
+.theme-bubble.dark { background: #16171d; }
+.theme-bubble.mono { background: linear-gradient(90deg, #000 0 50%, #fff 50% 100%); }
+.theme-bubble.cyberpunk { background: linear-gradient(135deg, #b026ff, #7b2fff); }
+
+/* Mono keeps bubbles square like the rest of the theme */
+[data-theme='mono'] .theme-bubble { border-radius: 0; }
+
+/* ---- Copy ---- */
+.title {
+  font-family: var(--heading);
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  line-height: 1.08;
+  letter-spacing: var(--title-ls);
+  text-transform: var(--title-tt);
+  margin: 24px 0 0;
+  color: var(--text-h);
+}
+
+.title-accent {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 560px) {
+  .title { font-size: calc(var(--title-size) * 0.75); }
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* ---- Form ---- */
+.clone-form {
   display: flex;
   gap: 10px;
-  width: 100%;
-  max-width: 500px;
+  margin-top: 28px;
 }
 
-input {
+@media (max-width: 480px) {
+  .clone-form { flex-direction: column; }
+}
+
+.field {
   flex: 1;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--bg);
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-button {
-  padding: 12px 24px;
-  background-color: #646cff;
-  color: white;
-  border-radius: 8px;
+.field:focus-within {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 4px var(--accent-bg);
+}
+
+.field.is-disabled { opacity: 0.6; }
+
+.field-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+/* Recolor the github sprite (its fill is hardcoded dark) to follow the theme */
+.field-icon use { fill: var(--text-h); }
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
   border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.field input::placeholder { color: var(--text); opacity: 0.6; }
+
+/* ---- Button ---- */
+.clone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: var(--border-w) var(--border-style) var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: var(--brand-ls);
+  text-transform: var(--brand-tt);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--btn-shadow);
 }
 
-button:disabled { background-color: #aaa; cursor: not-allowed; }
-
-.status-message {
-  margin-top: 20px;
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-weight: 500;
+.clone-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: var(--btn-shadow-hover);
 }
 
-.loading { color: #2196f3; background: #e3f2fd; }
-.success { color: #4caf50; background: #e8f5e9; }
-.error { color: #f44336; background: #ffebee; }
+.clone-btn:active:not(:disabled) { transform: translateY(0); }
+.clone-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+
+/* Brutalist buttons press into their own shadow rather than lifting */
+[data-theme='mono'] .clone-btn:hover:not(:disabled) {
+  filter: none;
+  transform: translate(-2px, -2px);
+}
+[data-theme='mono'] .clone-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 #000;
+}
+
+/* ---- Spinner ---- */
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+  border-top-color: var(--on-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner-dark {
+  width: 16px;
+  height: 16px;
+  border-color: var(--accent-border);
+  border-top-color: var(--accent);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Status ---- */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: var(--border-w) var(--border-style) transparent;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: rise 0.25s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.status-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.status-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status.loading {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.status.success {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.status.error {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+/* Without hue to lean on, mono separates states by border treatment */
+[data-theme='mono'] .status.error { border-style: dashed; }
+[data-theme='mono'] .status.success {
+  background: #000;
+  color: #fff;
+}
+
+/* ---- Examples ---- */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: var(--border-w) var(--border-style) var(--border);
+}
+
+.examples-label {
+  font-size: 13px;
+  color: var(--text);
+  margin-right: 2px;
+  text-transform: var(--brand-tt);
+  letter-spacing: var(--brand-ls);
+}
+
+.chip {
+  padding: 6px 11px;
+  border: var(--border-w) var(--border-style) var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.chip:disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* ==========================================================================
+   Cyberpunk extras — neon text glow, clipped card corner, scanlines
+   ========================================================================== */
+[data-theme='cyberpunk'] .title {
+  text-shadow: 0 0 18px rgba(176, 38, 255, 0.55);
+}
+
+[data-theme='cyberpunk'] .brand {
+  text-shadow: 0 0 10px var(--accent);
+}
+
+[data-theme='cyberpunk'] .brand-mark {
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+
+[data-theme='cyberpunk'] .card {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+/* Faint CRT scanlines over the card surface */
+[data-theme='cyberpunk'] .card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(176, 38, 255, 0.05) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+[data-theme='cyberpunk'] .clone-btn { font-weight: 400; }
+[data-theme='cyberpunk'] .chip:hover:not(:disabled) {
+  box-shadow: 0 0 10px -2px var(--accent);
+}

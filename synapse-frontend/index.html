@@ -4,7 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>synapse-frontend</title>
+    <title>Synapse — Clone any repository</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Apply the saved theme before first paint so the app never flashes
+      // the default theme on reload.
+      (function () {
+        var saved = localStorage.getItem('synapse-theme');
+        var valid = ['light', 'dark', 'mono', 'cyberpunk'];
+        var system = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+        document.documentElement.dataset.theme =
+          valid.indexOf(saved) !== -1 ? saved : system;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

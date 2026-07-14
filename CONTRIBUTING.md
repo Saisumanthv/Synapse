@@ -4,25 +4,24 @@ Thank you for your interest in contributing to Synapse. This project is currentl
 
 ## Getting Started
 
-You can run the project locally using either native Python/Node or Docker.
+You can run the project locally using either uv/Node or Docker.
 
-### Option 1: Local Setup (Python & Node)
+The backend uses [uv](https://docs.astral.sh/uv/) to manage its Python environment
+and dependencies, so you will need uv installed. You do not need a separate Python
+installation — uv provisions the version pinned in `backend/.python-version`.
+
+### Option 1: Local Setup (uv & Node)
 
 #### Backend
 
 ```bash
 cd backend
-python -m venv .venv
-source .venv/Scripts/activate  # Git Bash on Windows
-pip install -r requirements.txt
-uvicorn main:app --reload
+uv sync
+uv run uvicorn main:app --reload
 ```
 
-If you use PowerShell on Windows, activate the environment with:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
+`uv sync` installs the exact versions from `uv.lock`, and `uv run` runs commands
+inside that environment, so there is no virtual environment to activate manually.
 
 #### Frontend
 
@@ -57,6 +56,8 @@ If you want to work on a larger change, open an issue first so the approach can 
 - Keep changes small and focused.
 - Follow the existing Python and React style already used in the repository.
 - Avoid introducing unnecessary dependencies.
+- Manage backend dependencies with `uv add` / `uv remove` rather than editing
+  `pyproject.toml` by hand, and commit the resulting `uv.lock` alongside it.
 - Update the README or other docs when behavior changes.
 - Do not commit generated artifacts such as `cloned_repo` or build output.
 

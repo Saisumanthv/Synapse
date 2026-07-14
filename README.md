@@ -16,38 +16,41 @@ Synapse is a small full-stack app for cloning a GitHub repository from a URL. It
 - `backend/app/cloner.py` - Git clone implementation.
 - `backend/app/parser.py` - Placeholder for parsing logic.
 - `backend/app/metadata.py` - Placeholder for metadata extraction.
+- `backend/pyproject.toml` - Backend dependencies and project metadata.
+- `backend/uv.lock` - Locked dependency versions; commit changes to this file.
+- `backend/.python-version` - Python version uv provisions for the backend.
 - `synapse-frontend/` - React UI built with Vite.
 
 ## Tech Stack
 
 - Backend: FastAPI, Pydantic, GitPython, Uvicorn
 - Frontend: React 19, Vite
+- Python tooling: [uv](https://docs.astral.sh/uv/) for dependency and environment management
 
 ## Prerequisites
 
-- Python 3.10+ recommended
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
 - Node.js 18+ recommended
 - Git installed and available on your system PATH
 
+You do not need to install Python yourself. The backend pins its version in
+`backend/.python-version`, and uv downloads a matching interpreter automatically.
+
 ## Setup
 
-### Option 1: Native Setup (Python & Node)
+### Option 1: Native Setup (uv & Node)
 
 #### 1. Start the backend
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload
+uv sync
+uv run uvicorn main:app --reload
 ```
 
-If you are using PowerShell on Windows, activate the virtual environment with:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
+`uv sync` creates the `.venv` and installs the exact dependency versions locked in
+`uv.lock`. `uv run` executes commands inside that environment, so there is no
+virtual environment to activate manually — on any platform, including Windows.
 
 The backend will run on `http://127.0.0.1:8000`.
 
@@ -70,6 +73,22 @@ docker-compose up --build
 ```
 
 The backend will be available at `http://localhost:8000` and the frontend at `http://localhost:5173`.
+
+## Managing backend dependencies
+
+Dependencies are declared in `backend/pyproject.toml` and pinned in `backend/uv.lock`.
+Edit them through uv rather than installing packages ad hoc, so the lockfile stays
+in sync:
+
+```bash
+cd backend
+uv add <package>            # add a runtime dependency
+uv add --dev <package>      # add a development-only dependency
+uv remove <package>         # remove a dependency
+uv sync                     # match your environment to the lockfile
+```
+
+Commit both `pyproject.toml` and `uv.lock` whenever dependencies change.
 
 ## Usage
 
