@@ -10,3 +10,6 @@ backend/cloned_repo/
 __pycache__/
 *.py[cod]
 backend/app/__pycache__/
+
+# Others
+branches-order.txt

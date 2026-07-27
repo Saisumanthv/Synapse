@@ -37,7 +37,7 @@
 .card {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 820px;
   padding: 40px;
   background: var(--bg);
   border: var(--border-w) var(--border-style) var(--border);
@@ -154,19 +154,25 @@
 /* ---- Form ---- */
 .clone-form {
   display: flex;
+  align-items: flex-start;
   gap: 10px;
   margin-top: 28px;
 }
 
-@media (max-width: 480px) {
+/* Tablet & mobile: stack the field and button so the URL gets the full
+   width and the button doesn't squeeze it. */
+@media (max-width: 768px) {
   .clone-form { flex-direction: column; }
+  .field { width: 100%; }
+  .clone-btn { width: 100%; }
 }
 
 .field {
   flex: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  box-sizing: border-box;
   padding: 0 14px;
   background: var(--bg);
   border: var(--border-w) var(--border-style) var(--border);
@@ -185,15 +191,18 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  /* Pin to the first text line so it stays put as the field grows */
+  margin-top: 14px;
   opacity: 0.55;
 }
 
 /* Recolor the github sprite (its fill is hardcoded dark) to follow the theme */
 .field-icon use { fill: var(--text-h); }
 
-.field input {
+.field textarea {
   flex: 1;
   min-width: 0;
+  box-sizing: border-box;
   padding: 13px 0;
   border: none;
   outline: none;
@@ -201,9 +210,17 @@
   color: var(--text-h);
   font-family: var(--mono);
   font-size: 14px;
+  line-height: 1.5;
+  display: block;
+  /* Terminal-style: overflow drops to the next line, char by char,
+     rather than scrolling horizontally inside a single line. */
+  resize: none;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow: hidden;
 }
 
-.field input::placeholder { color: var(--text); opacity: 0.6; }
+.field textarea::placeholder { color: var(--text); opacity: 0.6; }
 
 /* ---- Button ---- */
 .clone-btn {
@@ -211,6 +228,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-sizing: border-box;
   padding: 13px 22px;
   border: var(--border-w) var(--border-style) var(--accent);
   border-radius: var(--radius-md);

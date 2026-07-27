@@ -197,6 +197,9 @@
   letter-spacing: 0.18px;
   color: var(--text);
   background: var(--page-bg);
+  /* Reserve the scrollbar gutter on both sides so a vertical scrollbar
+     can't shift the centered card and skew its left/right padding. */
+  scrollbar-gutter: stable both-edges;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
